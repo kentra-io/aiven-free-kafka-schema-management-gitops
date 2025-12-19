@@ -15,3 +15,11 @@ resource "aiven_kafka" "kafka" {
   service_name            = "kafka-free-europe"
 
 }
+
+resource "aiven_kafka_topic" "product" {
+  project      = data.aiven_project.this.project
+  service_name = aiven_kafka.kafka.service_name
+  topic_name   = "product"
+  partitions   = 2
+  replication  = 2
+}
