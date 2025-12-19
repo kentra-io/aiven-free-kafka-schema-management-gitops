@@ -13,6 +13,10 @@ resource "aiven_kafka" "kafka" {
   cloud_name              = "do-fra"
   plan                    = "free-0"
   service_name            = "kafka-free-europe"
+  kafka_user_config {
+    schema_registry = true
+    kafka_rest      = true
+  }
 
 }
 
@@ -22,4 +26,11 @@ resource "aiven_kafka_topic" "product" {
   topic_name   = "product"
   partitions   = 2
   replication  = 2
+}
+
+resource "aiven_kafka_schema" "product" {
+  project      = data.aiven_project.this.project
+  service_name = aiven_kafka.kafka.service_name
+  subject_name = "product-value"
+  schema       = file("${path.module}/product.avsc")
 }
