@@ -1,3 +1,7 @@
+output "project_name" {
+  value = aiven_project.rest-proxy-schemas-project.project
+}
+#
 output "service_uri" {
   value     = aiven_kafka.kafka.service_uri
   sensitive = true
@@ -18,10 +22,6 @@ output "service_username" {
 output "service_password" {
   value     = aiven_kafka.kafka.service_password
   sensitive = true
-}
-
-output "project_name" {
-  value = aiven_project.this.project
 }
 
 output "service_name" {

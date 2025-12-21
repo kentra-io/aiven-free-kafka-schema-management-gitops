@@ -2,15 +2,18 @@ provider "aiven" {
   api_token = var.aiven_api_token
 }
 
-# No resources yet, just provider setup for connectivity test.
-resource "aiven_project" "this" {
-  project    = var.project_name
-  account_id = "a580352134ab"
+resource "aiven_organization" "main" {
+  name = "aiven-terraform-pocs"
+}
+
+resource "aiven_project" "rest-proxy-schemas-project" {
+  project   = var.project_name
+  parent_id = aiven_organization.main.id
 }
 
 
 resource "aiven_kafka" "kafka" {
-  project = aiven_project.this.project
+  project = aiven_project.rest-proxy-schemas-project.project
   cloud_name              = "do-fra"
   plan                    = "free-0"
   service_name            = "kafka-free-europe"
@@ -18,11 +21,10 @@ resource "aiven_kafka" "kafka" {
     schema_registry = true
     kafka_rest      = true
   }
-
 }
 
 resource "aiven_kafka_topic" "product" {
-  project      = aiven_project.this.project
+  project      = aiven_project.rest-proxy-schemas-project.project
   service_name = aiven_kafka.kafka.service_name
   topic_name   = "product"
   partitions   = 2
@@ -30,7 +32,7 @@ resource "aiven_kafka_topic" "product" {
 }
 
 resource "aiven_kafka_schema" "product" {
-  project      = aiven_project.this.project
+  project      = aiven_project.rest-proxy-schemas-project.project
   service_name = aiven_kafka.kafka.service_name
   subject_name = "product-value"
   schema       = file("${path.module}/product.avsc")
