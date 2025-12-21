@@ -61,7 +61,6 @@ def get_terraform_outputs():
 
 def main():
     outputs = get_terraform_outputs()
-    
     proxy = KafkaRestProxy(
         rest_uri=outputs["kafka_rest_uri"]["value"],
         user=outputs["service_username"]["value"],

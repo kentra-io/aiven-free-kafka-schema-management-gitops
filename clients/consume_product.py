@@ -6,6 +6,7 @@ import base64
 import time
 import signal
 import sys
+import os
 from urllib.parse import urlparse
 
 # --- Configuration ---
@@ -13,7 +14,7 @@ POLL_INTERVAL_SECONDS = 0.5  # Prevent overloading the proxy
 IDLE_SLEEP_SECONDS = 1.0     # Sleep longer if no data
 
 class KafkaRestConsumer:
-    def __init__(self, rest_uri, user, password, topic="product", group_id="python-consumer-group-1"):
+    def __init__(self, rest_uri, user, password, topic="product", group_id="python-consumer-group"):
         self.user = user
         self.password = password
         self.group_id = group_id
@@ -112,7 +113,6 @@ class ConsumerInstanceNotFound(Exception):
     pass
 
 def get_terraform_outputs():
-    import os
     tf_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "terraform")
     result = subprocess.run(["terraform", "output", "-json"], capture_output=True, text=True, check=True, cwd=tf_dir)
     return json.loads(result.stdout)

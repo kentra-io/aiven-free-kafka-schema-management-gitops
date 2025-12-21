@@ -16,7 +16,7 @@ resource "aiven_kafka" "kafka" {
   project = aiven_project.rest-proxy-schemas-project.project
   cloud_name              = "do-fra"
   plan                    = "free-0"
-  service_name            = "kafka-free-europe"
+  service_name            = "kafka-free-tier"
   kafka_user_config {
     schema_registry = true
     kafka_rest      = true

@@ -11,3 +11,7 @@ TF_VAR_project_name="your-project-name"
 6. `terraform init`
 7. `terraform plan`
 8. If everything looks fine, `terraform apply`
+
+## Remember:
+- when recreating kafka, change kafka service name to avoid dns issue
+- 
