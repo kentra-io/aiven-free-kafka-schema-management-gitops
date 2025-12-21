@@ -35,5 +35,5 @@ resource "aiven_kafka_schema" "product" {
   project      = aiven_project.rest-proxy-schemas-project.project
   service_name = aiven_kafka.kafka.service_name
   subject_name = "product-value"
-  schema       = file("${path.module}/product.avsc")
+  schema       = file("${path.module}/schemas/product.avsc")
 }

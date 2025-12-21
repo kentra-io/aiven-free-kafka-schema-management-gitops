@@ -2,6 +2,7 @@ import json
 import subprocess
 import urllib.request
 import base64
+import os
 from urllib.parse import urlparse
 
 class KafkaRestProxy:
@@ -51,7 +52,8 @@ class KafkaRestProxy:
 
 def get_terraform_outputs():
     try:
-        result = subprocess.run(["terraform", "output", "-json"], capture_output=True, text=True, check=True)
+        tf_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "terraform")
+        result = subprocess.run(["terraform", "output", "-json"], capture_output=True, text=True, check=True, cwd=tf_dir)
         return json.loads(result.stdout)
     except subprocess.CalledProcessError as e:
         print(f"Error fetching terraform outputs: {e}")
@@ -66,7 +68,8 @@ def main():
         password=outputs["service_password"]["value"]
     )
 
-    with open("product.avsc", "r") as f:
+    schema_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "terraform", "schemas", "product.avsc")
+    with open(schema_path, "r") as f:
         schema = f.read()
 
     payload = {
