@@ -15,3 +15,4 @@ TF_VAR_project_name="your-project-name"
 ## Troubleshooting / remember:
 - When recreating the kafka service, change kafka service name to avoid dns issue
 - Consumers need to close the session in `cleanup()` - otherwise Kafka Rest Proxy will continue consuming from your Kafka Topic
+- We're using POST to publish the current schema. Subjects need to be deleted manually.

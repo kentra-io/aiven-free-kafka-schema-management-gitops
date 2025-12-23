@@ -67,6 +67,7 @@ resource "aiven_kafka_topic" "product_event_proto" {
 
 resource "restapi_object" "product_created_proto" {
   path = "/subjects/product-created-proto/versions"
+  update_method = "POST"
   data = jsonencode({
     schemaType = "PROTOBUF"
     schema     = file("${path.module}/schemas/protobuf/product_created_proto.proto")
@@ -76,12 +77,14 @@ resource "restapi_object" "product_created_proto" {
 
 resource "restapi_object" "product_deleted_proto" {
   path = "/subjects/product-deleted-proto/versions"
+  update_method = "POST"
   data = jsonencode({
     schemaType = "PROTOBUF"
     schema     = file("${path.module}/schemas/protobuf/product_deleted_proto.proto")
   })
   id_attribute = "id"
 }
+
 #
 data "http" "product_created_proto_latest" {
   url = "${aiven_kafka.kafka.kafka[0].schema_registry_uri}/subjects/product-created-proto/versions/latest"
@@ -106,6 +109,7 @@ locals {
 
 resource "restapi_object" "product_event_proto_union" {
   path = "/subjects/product-event-proto-value/versions"
+  update_method = "POST"
   data = jsonencode({
     schemaType = "PROTOBUF"
     schema     = file("${path.module}/schemas/protobuf/product_event_proto.proto")
