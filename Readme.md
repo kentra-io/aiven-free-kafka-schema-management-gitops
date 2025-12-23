@@ -12,6 +12,6 @@ TF_VAR_project_name="your-project-name"
 7. `terraform plan`
 8. If everything looks fine, `terraform apply`
 
-## Remember:
-- when recreating kafka, change kafka service name to avoid dns issue
-- 
+## Troubleshooting / remember:
+- When recreating the kafka service, change kafka service name to avoid dns issue
+- Consumers need to close the session in `cleanup()` - otherwise Kafka Rest Proxy will continue consuming from your Kafka Topic

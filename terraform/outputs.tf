@@ -32,3 +32,27 @@ output "kafka_rest_uri" {
   value     = aiven_kafka.kafka.kafka[0].rest_uri
   sensitive = true
 }
+
+output "schema_registry_uri" {
+  value     = aiven_kafka.kafka.kafka[0].schema_registry_uri
+  sensitive = true
+}
+
+output "product_event_schema_id" {
+  value = aiven_kafka_schema.product_event_union.version
+}
+
+output "product_event_schema" {
+  value = aiven_kafka_schema.product_event_union.schema
+}
+output "product_event_proto_schema_id" {
+  value = restapi_object.product_event_proto_union.id
+}
+
+output "product_created_proto_schema_id" {
+  value = restapi_object.product_created_proto.id
+}
+
+output "product_deleted_proto_schema_id" {
+  value = restapi_object.product_deleted_proto.id
+}

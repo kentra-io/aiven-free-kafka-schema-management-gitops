@@ -1,0 +1,12 @@
+syntax = "proto3";
+package com.example.events;
+
+import "product_created_proto.proto";
+import "product_deleted_proto.proto";
+
+message ProductEvent {
+  oneof event {
+    ProductCreated created = 1;
+    ProductDeleted deleted = 2;
+  }
+}

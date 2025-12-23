@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "ProductCreated",
+  "namespace": "com.example.events",
+  "fields": [
+    {"name": "id", "type": "int"},
+    {"name": "name", "type": "string"}
+  ]
+}

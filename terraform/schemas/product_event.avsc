@@ -1,0 +1,4 @@
+[
+  "com.example.events.ProductCreated",
+  "com.example.events.ProductDeleted"
+]
