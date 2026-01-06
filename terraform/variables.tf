@@ -7,5 +7,5 @@ variable "aiven_api_token" {
 variable "project_name" {
   description = "Aiven Project Name"
   type        = string
-  default     = "rest-proxy-schemas-demo"
+  default     = "rest-proxy-schemas-demo-2"
 }

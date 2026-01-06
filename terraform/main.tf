@@ -30,31 +30,41 @@ resource "aiven_kafka_topic" "product" {
   replication  = 2
 }
 
-resource "aiven_kafka_topic" "product_event" {
+resource "aiven_kafka_schema" "product" {
   project      = aiven_project.rest-proxy-schemas-project.project
   service_name = aiven_kafka.kafka.service_name
-  topic_name   = "product-event"
-  partitions   = 2
-  replication  = 2
+  subject_name = "product-value"
+  schema       = file("${path.module}/schemas/product.avsc")
 }
 
-resource "aiven_kafka_schema" "product_event_union" {
-  project      = aiven_project.rest-proxy-schemas-project.project
-  service_name = aiven_kafka.kafka.service_name
-  subject_name = "product-event-value"
+# == Part 2: Multiple event types in a topic ==
 
-  # Construct the union by pulling schema definitions directly from files.
-  # This avoids registering separate subjects for each event type.
-  schema = jsonencode([
-    jsondecode(file("${path.module}/schemas/product_deleted.avsc")),
-    jsondecode(file("${path.module}/schemas/product_created.avsc"))
-  ])
-}
 provider "restapi" {
   uri                  = aiven_kafka.kafka.kafka[0].schema_registry_uri
   write_returns_object = true
   username             = aiven_kafka.kafka.service_username
   password             = aiven_kafka.kafka.service_password
+}
+
+resource "aiven_kafka_topic" "product_event_avro" {
+  project      = aiven_project.rest-proxy-schemas-project.project
+  service_name = aiven_kafka.kafka.service_name
+  topic_name   = "product-event-avro"
+  partitions   = 2
+  replication  = 2
+}
+
+resource "aiven_kafka_schema" "product_event_avro_union" {
+  project      = aiven_project.rest-proxy-schemas-project.project
+  service_name = aiven_kafka.kafka.service_name
+  subject_name = "product-event-avro-value"
+
+  # Construct the union by pulling schema definitions directly from files.
+  # This avoids registering separate subjects for each event type.
+  schema = jsonencode([
+    jsondecode(file("${path.module}/schemas/product_deleted_avro.avsc")),
+    jsondecode(file("${path.module}/schemas/product_created_avro.avsc"))
+  ])
 }
 
 resource "aiven_kafka_topic" "product_event_proto" {

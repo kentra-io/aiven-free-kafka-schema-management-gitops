@@ -38,13 +38,16 @@ output "schema_registry_uri" {
   sensitive = true
 }
 
-output "product_event_schema_id" {
-  value = aiven_kafka_schema.product_event_union.version
+# == protobuf ==
+
+output "product_event_avro_schema_id" {
+  value = aiven_kafka_schema.product_event_avro_union.version
 }
 
-output "product_event_schema" {
-  value = aiven_kafka_schema.product_event_union.schema
+output "product_event_avro_schema" {
+  value = aiven_kafka_schema.product_event_avro_union.schema
 }
+
 output "product_event_proto_schema_id" {
   value = restapi_object.product_event_proto_union.id
 }
