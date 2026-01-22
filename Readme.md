@@ -6,7 +6,7 @@ We'll be using Karapace Schema Registry & REST Proxy and consuming / publishing 
 ## What's in this tutorial?
 
 ### Part 1: Product "module"
-[Accompanying video](http://youtube.com/v/todo-insert-link-after-publishing)
+[![Watch the video](https://img.youtube.com/vi/pkUVFXVxrpA/maxresdefault.jpg)](https://www.youtube.com/watch?v=pkUVFXVxrpA)
 
 [How to run Part 1 - step by step instructions](#how-to-run-it)
 
