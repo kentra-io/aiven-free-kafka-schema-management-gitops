@@ -1,5 +1,5 @@
 output "project_name" {
-  value = aiven_project.rest-proxy-schemas-project.project
+  value = var.project_name
 }
 #
 output "service_uri" {

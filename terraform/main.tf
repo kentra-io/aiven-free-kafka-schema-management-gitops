@@ -2,18 +2,9 @@ provider "aiven" {
   api_token = var.aiven_api_token
 }
 
-resource "aiven_organization" "main" {
-  name = "aiven-terraform-pocs"
-}
-
-resource "aiven_project" "rest-proxy-schemas-project" {
-  project   = var.project_name
-  parent_id = aiven_organization.main.id
-}
-
 resource "aiven_kafka" "kafka" {
-  project = aiven_project.rest-proxy-schemas-project.project
-  cloud_name              = "do-fra"
+  project = var.project_name
+  # cloud_name              = "do-fra"
   plan                    = "free-0"
   service_name            = "kafka-free-tier"
   kafka_user_config {
@@ -23,7 +14,7 @@ resource "aiven_kafka" "kafka" {
 }
 
 resource "aiven_kafka_topic" "product" {
-  project      = aiven_project.rest-proxy-schemas-project.project
+  project      = var.project_name
   service_name = aiven_kafka.kafka.service_name
   topic_name   = "product"
   partitions   = 2
@@ -31,7 +22,7 @@ resource "aiven_kafka_topic" "product" {
 }
 
 resource "aiven_kafka_schema" "product" {
-  project      = aiven_project.rest-proxy-schemas-project.project
+  project      = var.project_name
   service_name = aiven_kafka.kafka.service_name
   subject_name = "product-value"
   schema       = file("${path.module}/schemas/product.avsc")
@@ -47,7 +38,7 @@ provider "restapi" {
 }
 
 resource "aiven_kafka_topic" "product_event_avro" {
-  project      = aiven_project.rest-proxy-schemas-project.project
+  project      = var.project_name
   service_name = aiven_kafka.kafka.service_name
   topic_name   = "product-event-avro"
   partitions   = 2
@@ -55,7 +46,7 @@ resource "aiven_kafka_topic" "product_event_avro" {
 }
 
 resource "aiven_kafka_schema" "product_event_avro_union" {
-  project      = aiven_project.rest-proxy-schemas-project.project
+  project      = var.project_name
   service_name = aiven_kafka.kafka.service_name
   subject_name = "product-event-avro-value"
 
@@ -68,7 +59,7 @@ resource "aiven_kafka_schema" "product_event_avro_union" {
 }
 
 resource "aiven_kafka_topic" "product_event_proto" {
-  project      = aiven_project.rest-proxy-schemas-project.project
+  project      = var.project_name
   service_name = aiven_kafka.kafka.service_name
   topic_name   = "product-event-proto"
   partitions   = 2
